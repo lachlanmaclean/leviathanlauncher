@@ -1,0 +1,58 @@
+:root{--ink:#d8d4cc;--dim:#8d929a;--line:#3a404a;--panel:rgba(27,29,35,.92);--cyan:#68d3df;--amber:#e0a84a;--red:#c0323c;--deep:#6d232b}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{display:flex;flex-direction:column;gap:28px;padding:22px 34px 28px;overflow:hidden;color:var(--ink);font:14px/1.6 Arial,Helvetica,sans-serif;letter-spacing:.03em;
+  background:linear-gradient(100deg,rgba(17,18,22,.97) 8%,rgba(21,23,28,.62) 55%,rgba(21,23,28,.5)),url(city.jpg) center/cover #15171c;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:.22em}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+header{display:flex;align-items:center;gap:24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+h1{font-size:25px;letter-spacing:.28em;white-space:nowrap}
+h1 span{color:var(--red)}
+nav{display:flex;gap:22px;margin-left:auto}
+nav button{font-size:12px;color:var(--dim);padding:6px 0;border-bottom:3px solid transparent}
+nav button.on{color:var(--ink);border-color:var(--red)}
+#account{font-size:11px;white-space:nowrap;padding:8px 12px;border:1px solid var(--line);color:var(--ink)}
+#account:disabled{color:var(--dim);background:rgba(21,23,28,.8)}
+.panel{background:var(--panel);border:1px solid var(--line);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);padding:22px 26px}
+.tab{flex:1;min-height:0;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.bulletin{width:46%;max-height:100%;height:100%;overflow:auto}
+.status{width:290px}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.32em;text-transform:uppercase;margin-bottom:8px}
+h2{font-size:38px;line-height:1.15;letter-spacing:.06em;margin-bottom:10px;text-transform:uppercase;overflow-wrap:anywhere}
+.text{color:#b7b9bd;overflow-wrap:anywhere;user-select:text}
+.text p{margin-bottom:8px}
+.text .item{color:var(--ink);border-top:1px solid var(--line);padding:8px 0}
+.text .item::before{content:"/ ";color:var(--red)}
+dl>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+dd{text-align:right}
+dd.path{overflow-wrap:anywhere;user-select:text}
+.cyan{color:var(--cyan)}.amber{color:var(--amber)}.red,.error{color:#e5626b}
+.scroll{flex:1;height:100%;overflow:auto}
+.scroll article{margin-bottom:26px}
+.scroll h3{letter-spacing:.14em;margin-bottom:6px}
+#settings .panel{width:100%;max-width:640px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.small{font-size:11px;padding:10px 16px;border:1px solid var(--line)}
+.small:hover:not(:disabled),#account:hover:not(:disabled){border-color:var(--ink)}
+.small:disabled{color:var(--dim)}
+.primary{background:var(--deep);border-color:var(--red)}
+.hint{color:var(--dim);margin-top:16px}
+footer{display:flex;align-items:center;gap:30px;padding:20px 24px}
+.progress{flex:1;min-width:0}
+.bar{height:10px;background:#2a2f37}
+.bar i{display:block;height:100%;width:0;background:var(--cyan);transition:width .12s linear}
+.under{display:flex;gap:16px;margin-top:8px;color:var(--dim);font-size:13px;min-height:21px}
+#hint{margin-left:auto}
+.link{color:var(--ink);text-decoration:underline;letter-spacing:.03em}
+#action{width:290px;height:70px;font-size:24px;font-weight:bold;letter-spacing:.35em;background:var(--red);color:#fff;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px)}
+#action:hover:not(:disabled){background:#d63c47}
+#action:focus-visible{outline-offset:-6px;outline-color:#fff}
+#action:disabled{background:var(--deep);color:#a9a19c}
+dialog{margin:auto;background:none;border:0;color:var(--ink)}
+dialog::backdrop{background:rgba(10,11,14,.75)}
+dialog .panel{width:340px}
+dialog label{display:block;margin-top:12px;color:var(--dim)}
+dialog input{display:block;width:100%;margin-top:4px;padding:9px;background:#15171c;border:1px solid var(--line);color:var(--ink);font:inherit}
+#login-error{min-height:22px;margin-top:8px}

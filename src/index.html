@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leviathan Protocol</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>LEVIATHAN <span>PROTOCOL</span></h1>
+  <nav>
+    <button data-tab="deploy" class="on">DEPLOY</button>
+    <button data-tab="notes">PATCH NOTES</button>
+    <button data-tab="settings">SETTINGS</button>
+  </nav>
+  <button id="account" disabled>LOGIN UNAVAILABLE</button>
+</header>
+
+<main id="deploy" class="tab">
+  <section class="panel bulletin">
+    <p class="eyebrow" id="bulletin-build">FLEET BULLETIN</p>
+    <h2 id="bulletin-title">STAND BY</h2>
+    <div id="bulletin-body" class="text">Checking for orders.</div>
+  </section>
+  <section class="panel status">
+    <p class="eyebrow">SYSTEM STATUS</p>
+    <dl>
+      <div><dt>Fleet server</dt><dd id="server">CHECKING</dd></div>
+      <div><dt>Installed build</dt><dd id="installed">–</dd></div>
+      <div><dt>Latest build</dt><dd id="latest">–</dd></div>
+      <div><dt>Graphics</dt><dd id="graphics">–</dd></div>
+    </dl>
+  </section>
+</main>
+
+<main id="notes" class="tab" hidden>
+  <section class="panel scroll" id="notes-list"></section>
+</main>
+
+<main id="settings" class="tab" hidden>
+  <section class="panel">
+    <p class="eyebrow">SETTINGS</p>
+    <dl>
+      <div><dt>Launcher version</dt><dd id="launcher">–</dd></div>
+      <div><dt>Game folder</dt><dd id="folder" class="path">–</dd></div>
+    </dl>
+    <div class="row">
+      <button class="small" id="open">OPEN FOLDER</button>
+      <button class="small" id="repair">REINSTALL GAME</button>
+      <button class="small" id="refresh">CHECK FOR UPDATES</button>
+    </div>
+    <p class="hint">Graphics and controls are set inside the game.</p>
+  </section>
+</main>
+
+<footer class="panel">
+  <div class="progress">
+    <p class="eyebrow" id="stage">CONTACTING FLEET</p>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="under">
+      <span id="detail"></span>
+      <button id="anyway" class="link" hidden></button>
+      <span id="hint"></span>
+    </div>
+  </div>
+  <button id="action" disabled>CHECKING</button>
+</footer>
+
+<dialog id="login">
+  <form method="dialog" class="panel">
+    <p class="eyebrow">PILOT SIGN IN</p>
+    <label>Email <input id="email" type="email" required autocomplete="username"></label>
+    <label>Password <input id="password" type="password" required autocomplete="current-password"></label>
+    <p id="login-error" class="error"></p>
+    <div class="row">
+      <button type="button" class="small" id="cancel">CANCEL</button>
+      <button type="submit" class="small primary" id="submit">SIGN IN</button>
+    </div>
+  </form>
+</dialog>
+<script src="main.js"></script>
+</body>
+</html>
