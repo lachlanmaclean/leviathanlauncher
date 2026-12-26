@@ -9,11 +9,11 @@ A Windows launcher (Tauri 2: `src/` is the screen, `src-tauri/` the Rust behind 
 `Leviathan-Launcher.exe` (the same bytes as the update file) runs from any folder without installing. It needs WebView2, which Windows 11 includes. Keep it in a folder it can write to, or it cannot update itself. The game still goes in ProgramData.
 
 ## Publishing
-It reads the GitHub Releases of `lachlanmaclean/leviathandistribution`. Drafts and prereleases are ignored. Publishing is Lachlan's alone.
+Game builds come from the GitHub Releases of `lachlanmaclean/leviathandistribution`, launcher updates from the releases of this repository. Drafts and prereleases are ignored. Publishing is Lachlan's alone.
 
 - **A game build:** attach a zip named `Leviathan-Protocol-<build>-Windows-x64.zip` holding `Leviathan Protocol.exe`. The release tag is the build number shown to players, and the newest published release wins. The release text becomes the bulletin and patch notes (lines starting `- ` become the list).
-- **A launcher update:** attach `Leviathan-Launcher-<x.y.z>.exe` to any release. The highest version wins. It must match the version in `src-tauri/Cargo.toml`.
-- **New players:** attach `Leviathan-Launcher-Setup-<x.y.z>.exe` too.
+- **A launcher update:** attach `Leviathan-Launcher-<x.y.z>.exe` to a release of this repository. The highest version wins. It must match the version in `src-tauri/Cargo.toml`.
+- **New players:** attach `Leviathan-Launcher-Setup-<x.y.z>.exe` there too, and point the website's download button at it.
 
 GitHub's checksum for each file is verified before anything is replaced.
 

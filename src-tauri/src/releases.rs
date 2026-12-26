@@ -7,7 +7,9 @@ use std::io::{Read, Write};
 use std::path::Path;
 use std::time::{Duration, Instant};
 
-const API: &str = "https://api.github.com/repos/lachlanmaclean/leviathandistribution/releases?per_page=30";
+// Game builds are published in one repository, launcher updates in the launcher's own.
+const GAME_API: &str = "https://api.github.com/repos/lachlanmaclean/leviathandistribution/releases?per_page=30";
+const LAUNCHER_API: &str = "https://api.github.com/repos/lachlanmaclean/leviathanlauncher/releases?per_page=30";
 
 #[derive(Deserialize, Clone, Debug)]
 pub struct Release {
@@ -77,8 +79,28 @@ pub fn client() -> Result<reqwest::blocking::Client, String> {
         .map_err(|e| e.to_string())
 }
 
+fn is_launcher(name: &str) -> bool {
+    name.starts_with("Leviathan-Launcher-")
+}
+
+/// Takes only game files from the game repository and only launcher files from the launcher's.
+fn combine(mut games: Vec<Release>, mut launchers: Vec<Release>) -> Vec<Release> {
+    games.iter_mut().for_each(|r| r.assets.retain(|a| !is_launcher(&a.name)));
+    launchers.iter_mut().for_each(|r| r.assets.retain(|a| is_launcher(&a.name)));
+    games.append(&mut launchers);
+    games
+}
+
 pub fn fetch() -> Result<Vec<Release>, String> {
-    let url = debug_env("LEVIATHAN_LAUNCHER_API").unwrap_or_else(|| API.into());
+    // A test's pretend server stands in for both repositories.
+    if let Some(url) = debug_env("LEVIATHAN_LAUNCHER_API") {
+        return fetch_from(&url);
+    }
+    // Without the launcher's list the game must still play, only the self-update waits.
+    Ok(combine(fetch_from(GAME_API)?, fetch_from(LAUNCHER_API).unwrap_or_default()))
+}
+
+fn fetch_from(url: &str) -> Result<Vec<Release>, String> {
     let response = client()?
         .get(url)
         .timeout(Duration::from_secs(20))
@@ -204,5 +226,13 @@ mod tests {
         assert_eq!(latest_game(&list).unwrap().0.tag_name, "0.1");
         assert_eq!(latest_launcher(&list).unwrap().0.to_string(), "1.10.0");
         assert_eq!(game_releases(&list).len(), 2);
+    }
+    #[test]
+    fn each_repository_supplies_only_its_own_files() {
+        let games = vec![release("0.1", "2026-12-30", &["Leviathan-Protocol-0.1-Windows-x64.zip", "Leviathan-Launcher-9.0.0.exe"], false)];
+        let launchers = vec![release("1.0.1", "2027-01-02", &["Leviathan-Launcher-1.0.1.exe", "Leviathan-Protocol-9.9-Windows-x64.zip"], false)];
+        let list = combine(games, launchers);
+        assert_eq!(latest_game(&list).unwrap().0.tag_name, "0.1");
+        assert_eq!(latest_launcher(&list).unwrap().0.to_string(), "1.0.1");
     }
 }
