@@ -7,7 +7,7 @@ use std::io::{Read, Write};
 use std::path::Path;
 use std::time::{Duration, Instant};
 
-const API: &str = "https://api.github.com/repos/lachlanmaclean/leviathangamepublic/releases?per_page=30";
+const API: &str = "https://api.github.com/repos/lachlanmaclean/leviathandistribution/releases?per_page=30";
 
 #[derive(Deserialize, Clone, Debug)]
 pub struct Release {
